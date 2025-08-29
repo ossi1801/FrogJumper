@@ -62,9 +62,11 @@ void init_player() {
 
   player.texture = LoadTexture("assets/player2.png");
   player.pos.x = GAME_WIDTH / 2;
-  player.pos.y = GAME_HEIGHT / 2;
-  player.rec = {0.0f, 0.0f, (float)player.texture.width / 6,
-                (float)player.texture.height};
+  player.pos.y = GAME_HEIGHT - player.texture.height; // Bottom of the screen
+  player.rec = {
+      0.0f, 0.0f, -(float)player.texture.width / 6,
+      (float)player.texture
+          .height}; // Use negative .width to flip texture quick dirty ;)
   player.currentFrame = 0;
   player.framesCounter = 0;
   player.framesSpeed = 12;
@@ -74,7 +76,7 @@ void init_player() {
 static obstacle cubes[10];
 void init_obstacles() {
   for (int i = 0; i < std::size(cubes); i++) {
-    cubes[i].pos.x = 0 + i * 10;
+    cubes[i].pos.x = (cubes[i].dim.x * 2 + i) * 40;
     cubes[i].pos.y = GAME_HEIGHT - 20;
   }
 }
@@ -110,12 +112,6 @@ void UpdateGame(void) {
   EndDrawing();
 }
 void check_user_input() {
-  if (IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_A)) {
-    // player.pos.x -= player.velocity.;
-  }
-  if (IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D)) {
-    // player.pos.x += player.speed;
-  }
   if (IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S)) {
     // player.pos.y += player.speed;
   }
